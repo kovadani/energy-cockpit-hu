@@ -25,7 +25,7 @@ customElements.define('ha-form', class extends HTMLElement {
       }
       const v = data ? data[it.name] : undefined;
       const sel = it.selector || {};
-      const kind = sel.entity ? 'Entität' : sel.boolean ? '' : '';
+      const kind = sel.entity ? (document.documentElement.lang === 'hu' ? 'Entitás' : 'Entität') : sel.boolean ? '' : '';
       if (sel.boolean) return '<div style="margin:10px 0"><span style="display:inline-block;width:34px;height:18px;border-radius:10px;background:' + (v ? '#03a9f4' : '#555') + ';vertical-align:middle;margin-right:10px"></span>' + lab(it) + '</div>';
       return '<div style="margin:10px 0"><div style="font-size:12px;opacity:.65;margin-bottom:3px">' + lab(it) + '</div><div style="border-bottom:1px solid #777;padding:6px 2px;min-height:20px">' + (v === undefined || v === '' ? '<span style="opacity:.4">' + kind + '</span>' : (typeof v === 'object' ? JSON.stringify(v) : String(v).slice(0, 60))) + '</div></div>';
     }).join('');
@@ -33,6 +33,10 @@ customElements.define('ha-form', class extends HTMLElement {
   }
 });
 const q = new URLSearchParams(location.search);
+if (q.get('lang') === 'hu') {
+  document.documentElement.lang = 'hu';
+  document.getElementById('ttl').textContent = 'Kártya beállítása';
+}
 const card = q.get('card') || 'flow', step = parseInt(q.get('step') || '0', 10), cfgName = q.get('cfg') || 'empty';
 const S = (state, a) => ({ state: String(state), attributes: a || {}, last_changed: '', last_updated: '' });
 const W = (n, v) => S(v, { unit_of_measurement: 'W', device_class: 'power', friendly_name: n });
@@ -51,7 +55,7 @@ const states = {
   'input_number.abschlag': S(35, { unit_of_measurement: '€', friendly_name: 'Abschlag pro Monat' }),
   'switch.waschmaschine': S('off', { friendly_name: 'Waschmaschine' }), 'switch.trockner': S('off', { friendly_name: 'Trockner' }),
 };
-const hass = { states, language: 'de', config: { currency: 'EUR' },
+const hass = { states, language: q.get('lang') === 'hu' ? 'hu' : 'de', config: { currency: 'EUR' },
   areas: { a1: { name: 'Keller', icon: 'mdi:stairs' }, a2: { name: 'Küche', icon: 'mdi:countertop' } },
   devices: { d1: { name: 'Wärmepumpe', area_id: 'a1' }, d2: { name: 'Waschmaschine', area_id: 'a1' }, d3: { name: 'Kühlschrank', area_id: 'a2' } },
   entities: { 'sensor.waermepumpe_leistung': { device_id: 'd1' }, 'sensor.waschmaschine_leistung': { device_id: 'd2' }, 'switch.waschmaschine': { device_id: 'd2' }, 'sensor.kuehlschrank_leistung': { device_id: 'd3' } },

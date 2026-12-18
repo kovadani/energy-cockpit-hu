@@ -45,6 +45,8 @@ load('src/i18n-fr.js');
 load('src/i18n-fi.js');
 load('src/i18n-es.js');
 load('src/i18n-uk.js');
+load('src/i18n-hu.js');
+load('src/editor-i18n-hu.js');
 load('src/editor-i18n.js');
 load('src/editor-i18n-forms.js');
 load('src/editor-i18n-forms-uk.js');
@@ -52,6 +54,7 @@ context.WD.D3 = { css: '' };
 load('src/flow-card.js');
 load('src/room-card.js');
 load('src/stats-card.js');
+const cardKeys = new Set(captured.de);
 const { WD } = context;
 
 test('selects Dutch from a regional Home Assistant language and formats numbers accordingly', () => {
@@ -288,14 +291,30 @@ test('selects French and Finnish from the Home Assistant language, with German f
   assert.equal(WD.state.lang, 'es');
 });
 
+test('selects Hungarian from the profile or card and translates the assistant and forms', () => {
+  WD.setLocale({ language: 'hu-HU' });
+  assert.equal(WD.state.lang, 'hu');
+  assert.equal(WD.T('flow.title'), 'Energiaáramlás');
+  assert.equal(WD.T('flow.soc'), 'Töltöttség');
+  assert.equal(WD.T('ban.surplus', { w: '350 W' }), '350 W többlet');
+  assert.equal(WD.ed('Solaranlage'), 'Napelemes rendszer');
+  assert.equal(WD.ed('Verbraucher 2: Energie'), '2. fogyasztó energiája');
+  WD.setLocale({ language: 'de' }, { language: 'hu' });
+  assert.equal(WD.ed('Alle Felder'), 'Összes mező');
+  assert.ok(WD.LANG_OPTIONS.some((o) => o.value === 'hu' && o.label === 'Magyar'));
+  assert.equal(WD.T('stat.expd'), 'Mai visszatáplálás');
+  assert.equal(WD.ed('Farbiges Himmelsband'), 'Színes időjárási sáv');
+});
+
 test('every translation keeps the placeholders and the HTML tags of the German text', () => {
   WD.setLocale({ language: 'de-DE' });
   const placeholders = (v) => (String(v).match(/\{[a-z0-9_]+\}/gi) || []).sort().join(',');
   const tags = (v) => (String(v).match(/<\/?[a-z][^>]*>/gi) || []).map((t) => t.toLowerCase()).sort().join(',');
   const allowed = /^<\/?(b|i|br|small|span|strong|em|div)(\s[^>]*)?>$/i;
-  const germanKeys = new Set(captured.de);
+  const germanKeys = new Set(cardKeys);
   const baseBlock = readFileSync(path.join(root, 'src/i18n.js'), 'utf8').match(/de: \{([\s\S]*?)\n    \},\n    en:/)[1];
   (baseBlock.match(/'([^']+)':/g) || []).forEach((k) => germanKeys.add(k.slice(1, -2)));
+  assert.deepEqual(Object.keys(captured.tr.hu).sort(), [...germanKeys].sort());
   const problems = [];
   for (const [lang, dict] of Object.entries(captured.tr)) {
     for (const [key, value] of Object.entries(dict)) {
@@ -308,7 +327,7 @@ test('every translation keeps the placeholders and the HTML tags of the German t
     }
   }
   assert.deepEqual(problems, []);
-  assert.ok(['en', 'nl', 'fr', 'fi', 'uk'].every((l) => Object.keys(captured.tr[l] || {}).length > 100));
+  assert.ok(['en', 'nl', 'fr', 'fi', 'uk', 'hu'].every((l) => Object.keys(captured.tr[l] || {}).length > 100));
 });
 
 test('translates the setup assistant into English and Ukrainian and keeps German as the source', () => {
@@ -335,7 +354,7 @@ test('translates the setup assistant into English and Ukrainian and keeps German
   assert.deepEqual(missing, []);
 });
 
-test('translates every editor field into Ukrainian and English', () => {
+test('translates every editor field into Ukrainian, Hungarian and English', () => {
   const files = ['src/flow-editor.js', 'src/stats-editor.js', 'src/room-editor.js', 'src/devices-editor.js', 'src/common.js'];
   const strings = new Set();
   for (const file of files) {
@@ -351,12 +370,15 @@ test('translates every editor field into Ukrainian and English', () => {
       i = j;
     }
   }
-  const skip = /^(de|en|nl|fr|fi|es|uk|auto|dunkel|any|box|sensor|switch|light|power|energy|true|false|import|avg|kWh|Deutsch|English|Français|Nederlands|Suomi|Español|Українська|Home Assistant|narrowSymbol)$/;
+  const skip = /^(de|en|nl|fr|fi|es|uk|hu|auto|dunkel|any|box|sensor|switch|light|power|energy|true|false|import|avg|kWh|Deutsch|English|Français|Nederlands|Suomi|Español|Українська|Magyar|Home Assistant|narrowSymbol)$/;
   const sameInEnglish = /^(Solar|Solar:|Name|Warm)$/;
   const code = (s) => /Math\.|style\.|^\s|[;{}]|=>|function |const |return |document\.|Object\.|this\.|===/.test(s);
   const ui = [...strings].filter((s) => s.length >= 2 && s.length < 900 && !skip.test(s) && !code(s) && (/[äöüÄÖÜß]/.test(s) || /[A-ZÄÖÜ][a-zäöüß]/.test(s)));
   WD.setLocale({ language: 'uk' });
   const missUk = ui.filter((s) => WD.ed(s) === s);
+  WD.setLocale({ language: 'hu' });
+  const missHu = ui.filter((s) => WD.ed(s) === s);
+  assert.deepEqual(missHu, []);
   WD.setLocale({ language: 'en' });
   const missEn = ui.filter((s) => WD.ed(s) === s && !sameInEnglish.test(s));
   assert.deepEqual(missUk, []);

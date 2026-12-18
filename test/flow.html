@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>energy-cockpit Flow Test</title>
 <style>html,body{margin:0;background:#05070d;color:#e8eefc;font-family:system-ui}.bar{padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap}button{padding:6px 12px;border-radius:8px;border:1px solid #333;background:#16203a;color:#e8eefc;cursor:pointer}#host{max-width:1100px;margin:0 auto;padding:8px}</style></head>
-<body><div class="bar"><button onclick="setLang('de')">DE</button><button onclick="setLang('uk')">UA</button><button onclick="setLang('en')">EN</button><button id="btn-sun" onclick="scen('sun')"></button><button id="btn-night" onclick="scen('night')"></button><button id="btn-nobat" onclick="scen('nobat')"></button><span id="info"></span></div>
+<body><div class="bar"><button onclick="setLang('de')">DE</button><button onclick="setLang('uk')">UA</button><button onclick="setLang('en')">EN</button><button onclick="setLang('hu')">HU</button><button id="btn-sun" onclick="scen('sun')"></button><button id="btn-night" onclick="scen('night')"></button><button id="btn-nobat" onclick="scen('nobat')"></button><span id="info"></span></div>
 <div id="host"></div>
 <script>if(location.search.indexOf("shot")>=0){var st=document.createElement("style");st.textContent=".bar{display:none}";document.head.appendChild(st)}</script>
 <script src="_icons.js"></script><script src="../dist/energy-cockpit.js"></script><script src="_theme.js"></script>
@@ -10,6 +10,7 @@ const S=(state,attrs)=>({state:String(state),attributes:Object.assign({unit_of_m
 const UI={
   de:{sun:'Überschuss',night:'Nacht/Netzbezug',nobat:'Ohne Batterie',wp:'Wärmepumpe'},
   uk:{sun:'Надлишок',night:'Ніч/імпорт',nobat:'Без акумулятора',wp:'Тепловий насос'},
+  hu:{sun:'Többlet',night:'Éjszaka / vételezés',nobat:'Akku nélkül',wp:'Hőszivattyú'},
   en:{sun:'Surplus',night:'Night/grid import',nobat:'Without battery',wp:'Heat pump'},
 };
 const scenes={
@@ -37,16 +38,20 @@ function mount(c){const h=document.getElementById('host');h.innerHTML='';card=do
 let applyGen=0;
 function apply(){
   paintBar();
+  document.documentElement.lang=lang;
   const g=++applyGen;
   hass=Object.assign({},hass,{language:lang,locale:{language:lang},states:scenes[scene]||scenes.sun});
   const c=JSON.parse(JSON.stringify(cfgBase()));
+  if(query.get('style')==='3d')c.style='3d';
   if(scene==='nobat'){delete c.battery;delete c.grid_price;delete c.feed_in;}
   const ready=(typeof WD!=='undefined'&&WD.ensureLang)?WD.ensureLang(lang):Promise.resolve();
   Promise.resolve(ready).then(()=>{if(g===applyGen)mount(c);});
 }
 function setLang(l){lang=l;apply();}
 function scen(n){scene=n;apply();}
-const qScene=new URLSearchParams(location.search).get('scene');
+const query=new URLSearchParams(location.search);
+if(Object.hasOwn(UI,query.get('lang')))lang=query.get('lang');
+const qScene=query.get('scene');
 if(qScene)scene=qScene;
 paintBar();
 apply();
