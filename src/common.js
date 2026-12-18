@@ -4,8 +4,8 @@ const WD = (() => {
 
   // Sprache, Zahlen- und Zeitformat und Währung. Standard: wie in Home Assistant eingestellt (Profil, Allgemein).
   // cfg.language ('de', 'en', 'nl' oder 'auto') legt die Sprache der Karte fest, unabhängig von Home Assistant
-  const CARD_LANGS = ['de', 'en', 'nl', 'fr', 'fi', 'es', 'uk'];
-  const LANG_OPTIONS = [{ value: 'auto', label: 'Automatisch, wie Home Assistant (Standard)' }, { value: 'de', label: 'Deutsch' }, { value: 'en', label: 'English' }, { value: 'nl', label: 'Nederlands' }, { value: 'fr', label: 'Français' }, { value: 'fi', label: 'Suomi' }, { value: 'es', label: 'Español' }, { value: 'uk', label: 'Українська' }];
+  const CARD_LANGS = ['de', 'en', 'nl', 'fr', 'fi', 'es', 'uk', 'hu'];
+  const LANG_OPTIONS = [{ value: 'auto', label: 'Automatisch, wie Home Assistant (Standard)' }, { value: 'de', label: 'Deutsch' }, { value: 'en', label: 'English' }, { value: 'nl', label: 'Nederlands' }, { value: 'fr', label: 'Français' }, { value: 'fi', label: 'Suomi' }, { value: 'es', label: 'Español' }, { value: 'uk', label: 'Українська' }, { value: 'hu', label: 'Magyar' }];
   const NUMBER_LOCALES = { comma_decimal: 'en-US', decimal_comma: 'de-DE', space_comma: 'fr-FR', none: 'en-US' };
   const setLocale = (hass, cfg) => {
     if (!hass) return;

@@ -1,7 +1,7 @@
 /* Lädt Karten- und Editor-Übersetzungen bei Bedarf aus i18n/ (neben energy-cockpit.js). Deutsch bleibt im Kern.
    Kein eval/new Function: Home Assistant blockiert das per CSP. Stattdessen import() oder <script src>. */
 (() => {
-  const CARD_LANGS = ['en', 'nl', 'fr', 'fi', 'es', 'uk'];
+  const CARD_LANGS = ['en', 'nl', 'fr', 'fi', 'es', 'uk', 'hu'];
   const loadedLang = Object.create(null);
   const pendingLang = Object.create(null);
   const failedAt = Object.create(null);
@@ -27,9 +27,9 @@
         if (/\/energy-cockpit\.js(\?|#|$)/i.test(e.name || '')) add(strip(e.name));
       });
     } catch (e) { /* ignore */ }
-    add('/hacsfiles/energy-cockpit/');
-    add('/local/community/energy-cockpit/');
-    add('/local/energy-cockpit/');
+    add('/hacsfiles/energy-cockpit-hu/');
+    add('/local/community/energy-cockpit-hu/');
+    add('/local/energy-cockpit-hu/');
     return out;
   };
 
@@ -102,6 +102,7 @@
     editorPromise = Promise.all([
       loadChunk('i18n/editor-en.js'),
       loadChunk('i18n/editor-uk.js'),
+      loadChunk('i18n/editor-hu.js'),
     ])
       .then(() => { editorReady = true; delete failedAt['editor']; return true; })
       .catch((err) => {

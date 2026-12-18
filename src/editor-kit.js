@@ -99,7 +99,7 @@
         WD.LANG_OPTIONS.forEach((o) => {
           const opt = document.createElement('option');
           opt.value = o.value;
-          opt.textContent = o.label;
+          opt.textContent = WD.ed(o.label);
           lang.appendChild(opt);
         });
         const chosen = this._c && typeof this._c.language === 'string' ? this._c.language.trim().toLowerCase() : '';
