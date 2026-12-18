@@ -1,3 +1,31 @@
+# Energy Cockpit HU
+
+Az [Energy Cockpit](https://github.com/msucimaker3112/energy-cockpit) nem hivatalos magyar kiadása a Home Assistanthoz. Az eredeti kártyákat **Musicmaker3112** és a projekt közreműködői készítették. A magyar változat külön tárolóban, saját verziószámmal készül, [MIT-licenc](LICENSE) alatt.
+
+**HU 0.1.0** · [Eredeti alapverzió: 0.53.0-beta.11](https://github.com/msucimaker3112/energy-cockpit/tree/v0.53.0-beta.11) · [Kiadások](https://github.com/kovadani/energy-cockpit-hu/releases)
+
+Magyarul használható az energiaáramlás, a fogyasztók, a statisztikák és a helyiségenkénti elszámolás kártyája, valamint a beállítóvarázsló és a szerkesztő. Az entitások saját nevei változatlanok maradnak.
+
+## Telepítés
+
+> **Ha már használod az eredeti kártyát**, előbb mentsd el az irányítópult beállításait és a jelenlegi verziószámot. A két változat ugyanazokat a kártyatípusokat regisztrálja. Egyszerre csak az egyik JavaScript-erőforrást töltsd be. A meglévő kártyák YAML-kódját nem kell átnevezni.
+
+1. A Home Assistant Marketplace-ben vagy a HACS-ban add hozzá egyéni tárolóként a `https://github.com/kovadani/energy-cockpit-hu` címet. Válaszd az irányítópult (Dashboard) kategóriát.
+2. Telepítsd az **Energy Cockpit HU** kártyát, majd töltsd újra a böngészőlapot.
+3. Magyar profil esetén a kártya automatikusan magyarul jelenik meg. Más profilnyelv mellett a szerkesztőben válaszd a **Magyar** nyelvet, vagy add a kártya YAML-beállításaihoz ezt a sort.
+
+```yaml
+language: hu
+```
+
+Az új magyar kiadások ebben a tárolóban jelennek meg. Az eredeti projekt frissítéseit külön ellenőrizzük és vesszük át. A magyar fordítás hibáit kérjük, ne az eredeti projektben jelezd.
+
+## Eredeti dokumentáció
+
+Az alábbi leírás az eredeti projektet ismerteti. A benne szereplő telepítési hivatkozások az eredeti változatra mutatnak. A magyar kiadáshoz a fenti lépéseket kövesd.
+
+---
+
 <div align="center">
 
 <h1>Energy-Cockpit</h1>
@@ -27,7 +55,7 @@ Komplett deutsch und kostenlos. Ein Assistent richtet alles ein, du brauchst kei
 <b>▶ <a href="https://youtu.be/7N2tMd_jk_s">Energy-Cockpit: SO wünsche ich mir das Home Assistant Energie-Dashboard!</a></b><br>
 Smart-Live stellt das Energy-Cockpit vor. Mehr Videos auf dem Kanal <a href="https://www.youtube.com/@smartlivenet">Smart-Live</a>.
 
-🇬🇧 <b><a href="#english">English version below</a></b> · 🇺🇦 <b><a href="#українською">Українською нижче</a></b> · The cards also speak English, Dutch and Ukrainian, set automatically from your Home Assistant language.
+🇬🇧 <b><a href="#english">English version below</a></b> · 🇺🇦 <b><a href="#українською">Українською нижче</a></b> · The cards also speak English, Dutch, Hungarian and Ukrainian, set automatically from your Home Assistant language.
 
 <b>Gefällt dir die Karte? Ein ⭐ oben rechts hilft mehr, als du denkst.</b> <a href="#ein-stern-hilft-mehr-als-du-denkst">Warum mir das wichtig ist</a>
 
@@ -502,7 +530,7 @@ Fehlt dir etwas oder passt etwas bei dir nicht? Schau zuerst in die [häufigen F
 
 **A personal request:** I build Energy-Cockpit in my free time, it is free and has no ads. If you like it, a ⭐ at the top right of this page means a lot to me. It helps others find the card and tells me the work is worth it. Thank you!
 
-Card runtime text is available in **German, English, Dutch, French, Finnish, Spanish and Ukrainian**, selected from Home Assistant's language. Missing texts and unsupported languages fall back to German. You can fix the language per card with `language: de`, `en`, `nl`, `fr`, `fi`, `es`, `uk` or `auto` (default), and numbers and clock follow the number and time format of your Home Assistant profile. A language switch at the top of the wizard sets the same language: wizard and card forms follow German, English or Ukrainian; other editor languages stay German. Issues and pull requests in English are welcome.
+Card runtime text is available in **German, English, Dutch, French, Finnish, Spanish, Hungarian and Ukrainian**, selected from Home Assistant's language. Missing texts and unsupported languages fall back to German. You can fix the language per card with `language: de`, `en`, `nl`, `fr`, `fi`, `es`, `hu`, `uk` or `auto` (default), and numbers and clock follow the number and time format of your Home Assistant profile. A language switch at the top of the wizard sets the same language: wizard and card forms follow German, English, Hungarian or Ukrainian. Other editor languages stay German. Issues and pull requests in English are welcome.
 
 Finnish installation and update guide (Asennusohje): [docs/fi/ASENNUS.md](https://github.com/msucimaker3112/energy-cockpit/blob/main/docs/fi/ASENNUS.md).
 

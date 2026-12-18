@@ -1,5 +1,13 @@
 # Änderungsprotokoll
 
+## Energy Cockpit HU 0.1.0
+
+- Az első magyar kiadás az [eredeti 0.53.0-beta.11 verzióra](https://github.com/msucimaker3112/energy-cockpit/releases/tag/v0.53.0-beta.11) épül.
+- Mind a négy kártya, a varázsló és a szerkesztő magyarul is használható. A nyelvet a Home Assistant profilja vagy a `language: hu` beállítás választja ki.
+- A magyar kiadás önálló verziószámozást és külön telepítési mappát használ. A kártyatípusok azonosak az eredetivel.
+
+## Eredeti változásnapló
+
 ## Noch nicht veröffentlicht
 
 ## 0.53.0-beta.11 (Vorabversion)
