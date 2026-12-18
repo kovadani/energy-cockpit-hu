@@ -32,14 +32,19 @@ const ORDER = [
   'stats-editor.js',
 ];
 
-const LANGS = ['en', 'nl', 'fr', 'fi', 'es', 'uk'];
+const LANGS = ['en', 'nl', 'fr', 'fi', 'es', 'uk', 'hu'];
 
 const coreParts = ORDER.filter((f) => existsSync(src(f))).map((f) => `/* ---- ${f} ---- */\n` + read(f));
 if (!coreParts.length) {
   console.error('Keine Quelldateien in src/ gefunden.');
   process.exit(1);
 }
-const banner = `/*! energy-cockpit v${pkg.version} - MIT License */\n`;
+const license = readFileSync(join(root, 'LICENSE'), 'utf8').trim();
+const banner = `/*! Energy Cockpit HU v${pkg.version} | https://github.com/kovadani/energy-cockpit-hu
+Based on https://github.com/msucimaker3112/energy-cockpit
+
+${license}
+*/\n`;
 const photoPath = join(root, 'assets', 'img', 'EV-charging.png');
 const photo = existsSync(photoPath) ? 'data:image/png;base64,' + readFileSync(photoPath).toString('base64') : '';
 const stamp = (s) => s.replaceAll('__ECV__', pkg.version).replaceAll('__EV_PHOTO__', photo);
@@ -59,7 +64,7 @@ for (const lang of LANGS) {
   if (!existsSync(src(f))) continue;
   const body = read(f);
   langSources.push({ lang, f, body });
-  writeFileSync(join(i18nDir, `${lang}.js`), stamp(banner + chunkPreamble + `/* ---- ${f} ---- */\n` + body + '\n'));
+  writeFileSync(join(i18nDir, `${lang}.js`), stamp(banner + chunkPreamble + `/* ---- ${f} ---- */\n` + body.trimEnd() + '\n'));
 }
 
 // editor-i18n.js → getrennte Chunks + Inhalt fürs Fat-Bundle
@@ -93,8 +98,11 @@ const formsUk = existsSync(src('editor-i18n-forms-uk.js')) ? read('editor-i18n-f
 const editorEnChunk = `/* ---- editor-i18n en + forms ---- */\n(() => {\n  ${enBlock}\n  WD.edAdd('en', en);\n  WD.edAdd('en', en2);\n})();\n\n` + formsEn + '\n';
 const editorUkChunk = `/* ---- editor-i18n uk + forms-uk ---- */\n(() => {\n  ${ukBlock}\n  WD.edAdd('uk', uk);\n  WD.edAdd('uk', uk2);\n})();\n\n` + formsUk + '\n';
 
+const editorHuChunk = read('editor-i18n-hu.js');
+
 writeFileSync(join(i18nDir, 'editor-en.js'), stamp(banner + chunkPreamble + editorEnChunk));
 writeFileSync(join(i18nDir, 'editor-uk.js'), stamp(banner + chunkPreamble + editorUkChunk));
+writeFileSync(join(i18nDir, 'editor-hu.js'), stamp(banner + chunkPreamble + editorHuChunk));
 
 // Fat: slim + Sprachen + Editor, danach als geladen markieren (kein fetch nötig)
 const fatExtra = [];
@@ -103,6 +111,7 @@ for (const { f, body } of langSources) {
 }
 fatExtra.push(editorEnChunk);
 fatExtra.push(editorUkChunk);
+fatExtra.push(editorHuChunk);
 fatExtra.push(
   `/* ---- fat-bundle: i18n bereits eingebettet ---- */\n`
   + `(${JSON.stringify(LANGS)}).forEach((l) => WD.markLangLoaded && WD.markLangLoaded(l));\n`
